@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Arcade Trio</title>
+<meta name="claude:search" content="3D 브라우저 게임 세 개를 고를 수 있는 아케이드 메뉴입니다. 오로라 아래 비행 슈팅 Aurora Strike, 네온 고속도로 러너 Neon Runner, 우주 벽돌깨기 Comet Breaker 중 하나를 골라 플레이합니다. 게임마다 그림 카드와 최고 기록이 표시되는 어두운 아케이드 화면입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Saira+Stencil+One&display=swap">
+<style>
+/* VOICE arcade cabinet at night · IDEA three cartridge cards on a glowing shelf · PICTURE each card carries its game's own scene in SVG
+   COLOUR near-black violet ground, each card keeps its game's palette, gold play accent · TYPE Saira Stencil titles + Chakra Petch
+   LAYOUT title band, three equal cards in a row, stacking below 900px */
+:root{--bg:#07061a;--ink:#eef2ff;--dim:#a2a9cc;--gold:#ffd36b;--line:rgba(160,180,255,.22);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Chakra Petch","Segoe UI","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(1200px 600px at 20% -10%,rgba(80,255,190,.12),transparent 60%),radial-gradient(1000px 700px at 90% 0%,rgba(255,63,164,.14),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(138,120,255,.16),transparent 60%),var(--bg)}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 10% 20%,#fff8,transparent),radial-gradient(1px 1px at 30% 70%,#fff6,transparent),radial-gradient(1.5px 1.5px at 70% 30%,#fff9,transparent),radial-gradient(1px 1px at 85% 80%,#fff5,transparent),radial-gradient(1px 1px at 50% 50%,#fff6,transparent),radial-gradient(1.5px 1.5px at 20% 90%,#fff7,transparent);background-size:340px 340px;opacity:.7}
+main{position:relative;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 48px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(22px,4vw,40px)}
+h1{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:clamp(44px,8vw,88px);line-height:.9;margin:0;letter-spacing:.02em;text-shadow:0 0 30px rgba(140,160,255,.45)}
+h1 span{color:var(--gold)}
+header p{margin:0;color:var(--dim);max-width:44ch;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.game{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:rgba(10,10,30,.72);color:inherit;text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.game:hover,.game:focus-visible{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 50px -12px var(--accent);outline:none}
+.art{aspect-ratio:16/10;position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.game:hover .art svg,.game:focus-visible .art svg{transform:scale(1.06)}
+.body{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;flex:1}
+.genre{font-size:13px;color:var(--accent);letter-spacing:.12em}
+h2{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:clamp(30px,3vw,38px);line-height:1.05;margin:0}
+.body p{margin:0;color:var(--dim);font-size:15px}
+.ctrl{font-size:13px;color:var(--dim)}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line)}
+.best{font-size:13px;color:var(--dim)}
+.best b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums;margin-left:6px}
+.play{font-weight:700;letter-spacing:.2em;font-size:14px;color:#0a0f24;background:linear-gradient(90deg,var(--gold),var(--accent));padding:10px 22px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);white-space:nowrap}
+.note{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.game{flex-direction:row}.art{flex:0 0 42%;aspect-ratio:auto;min-height:220px}}
+@media(max-width:600px){.game{flex-direction:column}.art{flex:none;aspect-ratio:16/9;min-height:0}}
+@media(prefers-reduced-motion:reduce){.game,.art svg{transition:none}.game:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <header>
+    <h1>ARCADE <span>TRIO</span></h1>
+    <p>장르가 다른 3D 게임 세 개를 골라 즐겨 보세요. 카드를 누르면 바로 시작 화면으로 이동하고, 게임 안의 MENU 버튼으로 돌아옵니다.</p>
+  </header>
+  <div class="grid">
+    <a class="game" href="games/aurora-strike.html" style="--accent:#4fe6ff">
+      <div class="art">
+        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030714"/><stop offset=".55" stop-color="#0b2a3e"/><stop offset=".62" stop-color="#1b4558"/></linearGradient>
+            <linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dffa8" stop-opacity="0"/><stop offset=".6" stop-color="#3dffa8" stop-opacity=".75"/><stop offset="1" stop-color="#9a6bff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="a3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#103042"/><stop offset="1" stop-color="#020a12"/></linearGradient>
+            <filter id="ab"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <rect width="320" height="200" fill="url(#a1)"/>
+          <path d="M-10 70 C40 30 90 90 150 50 S250 40 330 66 L330 96 C250 70 200 92 150 82 S50 70 -10 104Z" fill="url(#a2)" filter="url(#ab)"/>
+          <path d="M-10 40 C60 20 120 60 190 30 S290 26 330 40 L330 58 C270 46 220 64 180 58 S60 48 -10 66Z" fill="url(#a2)" opacity=".5" filter="url(#ab)"/>
+          <circle cx="250" cy="34" r="9" fill="#e8f2ff"/><circle cx="250" cy="34" r="20" fill="#cfe6ff" opacity=".15"/>
+          <rect y="124" width="320" height="76" fill="url(#a3)"/>
+          <path d="M20 124 L46 96 L60 108 L78 124Z M236 124 L262 90 L284 104 L300 124Z" fill="#a8d2e6"/>
+          <path d="M46 96 L52 124 L20 124Z M262 90 L268 124 L236 124Z" fill="#6f98b0"/>
+          <path d="M120 150 L250 150" stroke="#e8f2ff" stroke-opacity=".5" stroke-width="2"/>
+          <g transform="translate(160 132)">
+            <path d="M0 -16 L6 4 L40 14 L40 18 L6 14 L4 22 L12 28 L12 31 L0 28 L-12 31 L-12 28 L-4 22 L-6 14 L-40 18 L-40 14 L-6 4Z" fill="#dfe7f5"/>
+            <circle cx="-4" cy="30" r="3" fill="#ffc080"/><circle cx="4" cy="30" r="3" fill="#ffc080"/>
+          </g>
+          <g fill="#ff4f8b"><path d="M92 92 l8 -4 8 4 -8 2z"/><path d="M216 80 l7 -3 7 3 -7 2z"/><path d="M150 70 l6 -3 6 3 -6 2z"/></g>
+          <g stroke="#4fe6ff" stroke-width="2"><path d="M156 110 L152 86"/><path d="M164 110 L168 86"/></g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="genre">비행 슈팅</span>
+        <h2>Aurora Strike</h2>
+        <p>오로라가 뜬 북극 밤바다 위를 날며 적 편대와 5웨이브마다 등장하는 보스를 격추합니다.</p>
+        <span class="ctrl">마우스 · WASD로 이동, 사격 자동 · Shift 회피 · Space 폭탄</span>
+        <div class="foot"><span class="best">BEST<b data-key="aurora-strike-best">0</b></span><span class="play">PLAY</span></div>
+      </div>
+    </a>
+    <a class="game" href="games/neon-runner.html" style="--accent:#ff3fa4">
+      <div class="art">
+        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="n1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0222"/><stop offset=".45" stop-color="#4a0a5a"/><stop offset=".6" stop-color="#ff5288"/></linearGradient>
+            <linearGradient id="n2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45a"/><stop offset="1" stop-color="#ff2a8a"/></linearGradient>
+            <clipPath id="nc"><rect y="0" width="320" height="120"/></clipPath>
+          </defs>
+          <rect width="320" height="200" fill="url(#n1)"/>
+          <g clip-path="url(#nc)">
+            <circle cx="108" cy="104" r="44" fill="url(#n2)"/>
+            <g fill="#4a0a5a"><rect x="60" y="100" width="100" height="3"/><rect x="60" y="108" width="100" height="4"/><rect x="60" y="116" width="100" height="5"/></g>
+          </g>
+          <g fill="#140828"><rect x="0" y="70" width="34" height="50"/><rect x="30" y="54" width="22" height="66"/><rect x="214" y="48" width="30" height="72"/><rect x="242" y="66" width="26" height="54"/><rect x="266" y="38" width="40" height="82"/><rect x="300" y="76" width="20" height="44"/></g>
+          <g fill="#40e0ff" opacity=".8"><rect x="270" y="46" width="3" height="3"/><rect x="280" y="58" width="3" height="3"/><rect x="292" y="50" width="3" height="3"/><rect x="220" y="60" width="3" height="3"/><rect x="36" y="64" width="3" height="3"/></g>
+          <rect y="120" width="320" height="80" fill="#12031f"/>
+          <g stroke="#ff3fa4" stroke-width="1.4" opacity=".85">
+            <path d="M160 120 L-200 200 M160 120 L-60 200 M160 120 L60 200 M160 120 L260 200 M160 120 L380 200 M160 120 L520 200"/>
+            <path d="M0 126 H320 M0 134 H320 M0 146 H320 M0 162 H320 M0 184 H320"/>
+          </g>
+          <g stroke="#3ff0ff" stroke-width="2" stroke-dasharray="8 8"><path d="M156 122 L118 200"/><path d="M164 122 L202 200"/></g>
+          <g transform="translate(160 170)">
+            <path d="M-20 10 L-14 -10 L0 -18 L14 -10 L20 10Z" fill="#e8ecf8"/>
+            <rect x="-24" y="8" width="48" height="4" fill="#ff3fa4"/>
+            <circle cx="-8" cy="12" r="4" fill="#3ff0ff"/><circle cx="8" cy="12" r="4" fill="#3ff0ff"/>
+          </g>
+          <rect x="196" y="136" width="22" height="8" fill="#241a3c" stroke="#ff2a4a" stroke-width="2"/>
+          <g fill="#3ff0ff"><circle cx="138" cy="150" r="3"/><circle cx="142" cy="138" r="2.5"/><circle cx="146" cy="130" r="2"/></g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="genre">러너 레이싱</span>
+        <h2>Neon Runner</h2>
+        <p>네온 도시 고속도로를 호버바이크로 질주합니다. 차선을 바꾸고 점프하며 에너지 구슬을 모으세요.</p>
+        <span class="ctrl">A · D · 마우스 위치로 차선 변경 · W · Space · 클릭 점프 · 스와이프</span>
+        <div class="foot"><span class="best">BEST<b data-key="neon-runner-best">0</b></span><span class="play">PLAY</span></div>
+      </div>
+    </a>
+    <a class="game" href="games/comet-breaker.html" style="--accent:#8ab4ff">
+      <div class="art">
+        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="c1" cx=".7" cy=".3" r=".9"><stop offset="0" stop-color="#3a1a5a"/><stop offset=".5" stop-color="#12082c"/><stop offset="1" stop-color="#040312"/></radialGradient>
+            <radialGradient id="c2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6a4ab0"/><stop offset="1" stop-color="#1e1040"/></radialGradient>
+            <linearGradient id="c3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347" stop-opacity="0"/><stop offset="1" stop-color="#ffd36b"/></linearGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#c1)"/>
+          <circle cx="40" cy="190" r="80" fill="url(#c2)"/>
+          <circle cx="40" cy="190" r="84" fill="none" stroke="#a090ff" stroke-opacity=".35" stroke-width="4"/>
+          <g stroke="#8ab4ff" stroke-width="2" opacity=".8"><path d="M70 190 L110 40 L210 40 L250 190"/><path d="M110 40 H210"/></g>
+          <g>
+            <g fill="#ff4f8b"><rect x="118" y="48" width="16" height="7"/><rect x="136" y="48" width="16" height="7"/><rect x="154" y="48" width="16" height="7"/><rect x="172" y="48" width="16" height="7"/><rect x="190" y="48" width="16" height="7"/></g>
+            <g fill="#ffa04a"><rect x="116" y="59" width="17" height="8"/><rect x="135" y="59" width="17" height="8"/><rect x="173" y="59" width="17" height="8"/><rect x="192" y="59" width="17" height="8"/></g>
+            <g fill="#ffd36b"><rect x="114" y="71" width="18" height="8"/><rect x="134" y="71" width="18" height="8"/><rect x="154" y="71" width="18" height="8"/><rect x="194" y="71" width="18" height="8"/></g>
+            <g fill="#6bff9a"><rect x="112" y="83" width="19" height="9"/><rect x="153" y="83" width="19" height="9"/><rect x="174" y="83" width="19" height="9"/><rect x="195" y="83" width="19" height="9"/></g>
+            <rect x="152" y="59" width="19" height="8" fill="#ff2a3a"/>
+          </g>
+          <path d="M232 70 L178 128" stroke="url(#c3)" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="176" cy="130" r="7" fill="#fff4d6"/><circle cx="176" cy="130" r="15" fill="#ffd36b" opacity=".25"/>
+          <rect x="140" y="170" width="54" height="8" rx="4" fill="#dfe6ff"/><rect x="140" y="172" width="54" height="2" fill="#ffb347"/>
+          <circle cx="140" cy="174" r="5" fill="#8ab4ff"/><circle cx="194" cy="174" r="5" fill="#8ab4ff"/>
+          <path d="M268 30 l10 -4 6 8 -4 10 -10 2 -6 -8z" fill="#4a4060"/><path d="M286 120 l6 -2 4 5 -3 6 -6 1 -4 -5z" fill="#4a4060"/>
+          <g fill="#fff"><circle cx="60" cy="30" r="1"/><circle cx="250" cy="150" r="1"/><circle cx="300" cy="80" r="1.2"/><circle cx="90" cy="110" r="1"/></g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="genre">벽돌깨기</span>
+        <h2>Comet Breaker</h2>
+        <p>성운에 떠 있는 크리스털 장벽을 혜성 공으로 부숩니다. 멀티볼, 레이저 같은 파워업으로 스테이지를 클리어하세요.</p>
+        <span class="ctrl">마우스 · 드래그 · A D로 패들 이동 · 클릭 · Space 발사</span>
+        <div class="foot"><span class="best">BEST<b data-key="comet-breaker-best">0</b></span><span class="play">PLAY</span></div>
+      </div>
+    </a>
+  </div>
+  <p class="note">3D 그래픽 라이브러리를 인터넷에서 불러오므로 인터넷에 연결된 상태에서 즐겨 주세요.</p>
+</main>
+<script>
+{
+  for (const el of document.querySelectorAll('[data-key]')) {
+    let v = 0;
+    try { v = +localStorage.getItem(el.dataset.key) || 0; } catch (e) { v = 0; }
+    el.textContent = Math.floor(v).toLocaleString();
+  }
+}
+</script>
+</body>
+</html>
